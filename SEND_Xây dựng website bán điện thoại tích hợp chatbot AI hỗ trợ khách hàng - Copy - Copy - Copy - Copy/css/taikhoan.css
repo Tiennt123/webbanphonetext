@@ -1,0 +1,152 @@
+.containTaikhoan {
+  display: none; /* Ẩn ban đầu */
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Nền đen mờ */
+  z-index: 14;
+}
+
+
+.taikhoan {
+  background: rgba(255, 255, 255, 0.1); /* Khung trong suốt nhẹ */
+  backdrop-filter: blur(10px); /* Làm mờ nền phía sau */
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.taikhoan h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 24px;
+  color: #e74c3c; /* Màu đỏ nổi bật */
+}
+
+.tab-group {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ffffff33;
+}
+
+.tab-group li {
+  list-style: none;
+  flex: 1;
+  text-align: center;
+}
+
+.tab-group li a {
+  text-decoration: none;
+  color: #ffffff;
+  padding: 10px 0;
+  display: block;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-group li a:hover,
+.tab-group .active a {
+  background: #e74c3c;
+  border-radius: 5px;
+}
+
+.field-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.field-wrap label {
+  position: absolute;
+  top: 50%; /* Căn giữa dọc */
+  left: 10px;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.field-wrap input {
+  width: 94%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.field-wrap input:focus,
+.field-wrap input:not(:placeholder-shown) {
+  border-color: #e74c3c; /* Đổi màu viền khi focus hoặc nhập liệu */
+}
+
+.field-wrap input:focus + label,
+.field-wrap input:not(:placeholder-shown) + label {
+  opacity: 0; /* Làm mờ label hoàn toàn */
+  visibility: hidden; /* Ẩn label khỏi màn hình */
+  transform: translateY(-20px); /* Di chuyển nhẹ lên trên */
+}
+
+.button {
+  width: 100%;
+  padding: 12px;
+  background: #e74c3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.button:hover {
+  background: #c0392b;
+}
+
+.forgot {
+  text-align: right;
+  font-size: 14px;
+  margin-top: -10px;
+}
+
+.forgot a {
+  color: #e74c3c;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot a:hover {
+  color: #c0392b;
+}
+
+.containTaikhoan .close {
+  position: absolute;
+  top: 20px; /* Đặt vị trí cách viền trên */
+  right: 20px; /* Đặt vị trí cách viền phải */
+  font-size: 2.5rem; /* Tăng kích thước nút */
+  width: 2.5rem; /* Độ rộng nút */
+  height: 2.5rem; /* Chiều cao nút */
+  line-height: 2.5rem; /* Căn giữa dấu "X" */
+  text-align: center; /* Căn giữa văn bản */
+  color: #ffffff; /* Màu trắng nổi bật */
+  cursor: pointer;
+  background: #e74c3c; /* Màu nền đỏ */
+  border-radius: 50%; /* Tạo nút tròn */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Thêm bóng */
+  transition: all 0.3s ease;
+}
+
+.containTaikhoan .close:hover {
+  background: #c0392b; /* Đổi màu khi hover */
+  transform: scale(1.2); /* Tăng kích thước khi hover */
+}

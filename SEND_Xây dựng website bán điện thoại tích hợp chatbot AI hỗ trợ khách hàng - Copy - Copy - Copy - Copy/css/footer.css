@@ -1,0 +1,317 @@
+/* Plc */
+.plc {
+	background: linear-gradient(145deg, #c6ffdd, #fbd786, #f7797d);
+	font-size: 16px;
+	color: #2c3e50;
+	padding: 20px;
+	border-radius: 12px;
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+	/* Thiết lập không gian 3D cho các phần tử con */
+	perspective: 800px;
+  }
+  
+  .plc ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	justify-content: space-between;
+  }
+  
+  .plc li {
+	flex: 1;
+	text-align: center;
+	padding: 12px;
+	margin: 0 5px;
+	/* Dùng cùng gradient với container để tạo cảm giác liên tục */
+	background: linear-gradient(145deg, #c6ffdd, #fbd786, #f7797d);
+	border-radius: 8px;
+	font-weight: bold;
+	cursor: pointer;
+	position: relative;
+	/* Cho phép các transform 3D diễn ra */
+	transform-style: preserve-3d;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Pseudo-element tạo “đế” bóng cho nút, tăng chiều sâu 3D */
+  .plc li::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 5%;
+	width: 90%;
+	height: 8px;
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 0 0 8px 8px;
+	transform: skewX(-10deg);
+	z-index: -1;
+	transition: all 0.3s ease;
+  }
+  
+  /* Hover: nút nhô lên và tiến ra gần người xem, đồng thời đế bóng trở nên sâu hơn */
+  .plc li:hover {
+	transform: translateY(-8px) translateZ(10px);
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  .plc li:hover::after {
+	height: 12px;
+	background: rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Active: khi nhấn nút, hiệu ứng “đè” nhẹ lại */
+  .plc li:active {
+	transform: translateY(-2px) translateZ(4px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .plc a {
+	color: #d63031;
+	text-decoration: none;
+	font-weight: bold;
+	transition: color 0.3s ease;
+	position: relative;
+	z-index: 1;
+  }
+  
+  .plc a:hover {
+	color: #e74c3c;
+  }
+  
+  
+/* ============= Footer ============= */
+.footer {
+    background-color: #1c1c1e;
+    color: #f5f5f7;
+    padding: 40px 20px;
+    text-align: center;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    margin: 10px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h3, .footer-section h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #a2a2a5;
+}
+
+.footer-section p, .footer-section a, .footer-section ul li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d1d1d6;
+}
+
+.footer-section a {
+    text-decoration: none;
+    color: #0a84ff;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #64b5f6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    color: #f5f5f7;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 10px;
+    border: 1px solid #a2a2a5;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #0a84ff;
+    color: #fff;
+}
+
+.copy-right {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #a2a2a5;
+}
+
+
+
+/* ===== Chatbot CSS ===== */
+.bot-chat {
+  position: fixed;
+  bottom: 75px;
+  right: 25px;
+  z-index: 1000;
+}
+
+.chat-button {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+
+.chat-button:hover {
+  background: #10161A;
+}
+
+.chat-container {
+  display: none;
+  position: fixed;
+  width: 350px;
+  height: 500px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  animation: fadeInUp 0.3s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-header {
+  background: #0084ff;
+  color: #fff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header .close-chat {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 5px;
+}
+
+.message-container {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.message-container.user {
+  justify-content: flex-end;
+}
+
+.message-container.bot {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  word-wrap: break-word;
+  display: inline-block;
+}
+
+.bubble.user {
+  background: #0084ff;
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  text-align: right;
+}
+
+.bubble.bot {
+  background: #e5e5ea;
+  color: #000;
+  border-bottom-left-radius: 5px;
+  text-align: left;
+}
+
+.chat-footer {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  background: #fff;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.send-chat {
+  margin-left: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background: #0084ff;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.send-chat:hover {
+  background: #006bbf;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chat-container {
+    width: 90%;
+    height: 70%;
+  }
+  .chat-body {
+    max-height: none;
+  }
+}
+
+
+/* ======= End Footer ======== */
